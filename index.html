@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>5:00 AM Morning Check-In</title>
+<meta name="claude:search" content="A school morning attendance app. Students log in on their phone and take a live, timestamped camera photo between 4:30 and 5:15 AM. A teacher admin panel manages students, shows reference and live photos side by side, and exports CSV. Similar to a selfie attendance tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f2f4fb;--cd:#fff;--tx:#18203a;--mu:#6b7691;--bd:#e3e7f3;--pr:#4263eb;--pr2:#7048e8;--ok:#12a150;--bad:#e03e3e;--wa:#d97706;--sh:0 1px 2px rgba(24,32,58,.05),0 12px 30px rgba(24,32,58,.08);--gr:linear-gradient(135deg,#4263eb,#7048e8);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1220;--cd:#191d30;--tx:#eaedf8;--mu:#99a3c0;--bd:#2a3050;--pr:#7c93ff;--ok:#4ade80;--bad:#ff7b7b;--wa:#fbbf24;--sh:0 12px 30px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1220;--cd:#191d30;--tx:#eaedf8;--mu:#99a3c0;--bd:#2a3050;--pr:#7c93ff;--ok:#4ade80;--bad:#ff7b7b;--wa:#fbbf24;--sh:0 12px 30px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 420px at 50% -160px,rgba(66,99,235,.18),transparent),var(--bg);min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+.box{max-width:400px;margin:6vh auto 0;text-align:center}.box label,.box .err{text-align:left}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+h1{font-size:1.45rem;margin:0 0 4px;letter-spacing:-.02em}h2{font-size:1.05rem;margin:0 0 10px}.mu{color:var(--mu);font-size:.86rem}
+.logo{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;font-size:34px;background:var(--gr);margin:0 auto 12px;box-shadow:0 10px 24px rgba(66,99,235,.4)}
+label{display:block;margin:12px 0 0;font-size:.82rem;font-weight:600;color:var(--mu)}
+input,select{width:100%;padding:12px 13px;margin-top:5px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;transition:border-color .15s,box-shadow .15s}
+input:focus{outline:0;border-color:var(--pr);box-shadow:0 0 0 4px rgba(66,99,235,.16)}
+button{font:inherit;font-weight:600;padding:10px 15px;border-radius:12px;border:1.5px solid var(--bd);background:var(--cd);color:var(--tx);cursor:pointer;transition:transform .08s,box-shadow .15s}
+button:hover{border-color:var(--pr)}button:active{transform:scale(.97)}
+button.pr{background:var(--gr);border:0;color:#fff;box-shadow:0 8px 18px rgba(66,99,235,.32)}button.pr:hover{box-shadow:0 10px 22px rgba(66,99,235,.45)}
+.box button.pr,.full{width:100%;margin-top:14px;padding:13px}
+button.dg{color:var(--bad)}button.dg:hover{border-color:var(--bad)}
+.tabs{display:flex;gap:4px;margin:14px 0 4px;padding:4px;background:var(--bg);border-radius:14px;border:1px solid var(--bd)}.tabs button{flex:1;border:0;background:transparent;box-shadow:none}.tabs .on{background:var(--gr);color:#fff;box-shadow:0 4px 12px rgba(66,99,235,.35)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.nav{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:4px;box-shadow:var(--sh)}.nav button{border:0;background:transparent;padding:8px 13px}.nav .on{background:var(--gr);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:14px}
+.cards .cd{margin:0;text-align:center;padding:16px 10px 12px;position:relative;overflow:hidden}
+.cards .cd:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--a)}
+.cards i{font-style:normal;font-size:1.25rem}.cards b{display:block;font-size:1.9rem;line-height:1.1;letter-spacing:-.02em}
+.k1{--a:#4263eb}.k2{--a:#7048e8}.k3{--a:var(--ok)}.k4{--a:var(--wa)}.k5{--a:var(--bad)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.bar input{flex:1;min-width:150px;width:auto;margin:0}
+.row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.ph{text-align:center;font-size:.74rem;color:var(--mu)}
+.ph img,.ph .no{width:108px;height:108px;object-fit:cover;border-radius:14px;border:1px solid var(--bd);cursor:zoom-in;display:block;margin-bottom:3px}
+.ph .no{display:grid;place-items:center;cursor:default;background:var(--bg)}.info{flex:1;min-width:170px;display:grid;gap:4px;align-content:start}
+.b{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.78rem;font-weight:700;width:fit-content}
+.b.On{color:var(--ok);background:rgba(18,161,80,.13)}.b.Late,.b.Absent{color:var(--bad);background:rgba(224,62,62,.12)}.b.Early{color:var(--wa);background:rgba(217,119,6,.14)}
+.err{color:var(--bad);min-height:1.2em}.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.acts button{padding:7px 11px;font-size:.84rem}.top .acts{margin:0}
+video,.pv{width:100%;max-width:420px;border-radius:16px;background:#000;display:block;margin:10px 0}video{transform:scaleX(-1)}.hid{display:none}
+#modal{position:fixed;inset:0;background:rgba(8,10,20,.88);display:grid;place-items:center;z-index:9}#modal img{max-width:94vw;max-height:90vh;border-radius:14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:11px 18px;border-radius:12px;z-index:10;box-shadow:var(--sh);font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:480px){.g2{grid-template-columns:1fr}}
+</style></head><body><div class="wrap" id="app"></div><div id="m"></div><div id="toast" class="hid"></div>
+<script>
+const FIREBASE_CONFIG=null; /* paste your Firebase web config object here when self-hosting to sync across devices */
+const ADMIN_ID='VPS.2026/2027',DEF_PW='1234567890';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),tstr=d=>pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()),T=()=>dstr(new Date());
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let DB,mem={},L='student',S={tab:'dash',edit:null,date:T(),q:''},stu=[],chk=[],me=null,stream=null,shot=null,fp=null,sess=null;
+const store=(()=>{try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return localStorage}catch(e){return{getItem:k=>mem[k]??null,setItem:(k,v)=>{mem[k]=v}}}})();
+const rd=c=>JSON.parse(store.getItem('vps_'+c)||'{}');
+const local={mode:'Local test mode: data stays in this browser only',list:async c=>Object.entries(rd(c)).map(([id,o])=>({id,...o})),set:async(c,id,o)=>{const m=rd(c);m[id]=o;store.setItem('vps_'+c,JSON.stringify(m))},del:async(c,id)=>{const m=rd(c);delete m[id];store.setItem('vps_'+c,JSON.stringify(m))}};
+const ld=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
+async function initDB(){DB=local;if(!FIREBASE_CONFIG)return;try{const b='https://cdn.jsdelivr.net/npm/firebase@10.12.2/';await ld(b+'firebase-app-compat.js');await ld(b+'firebase-firestore-compat.js');firebase.initializeApp(FIREBASE_CONFIG);const f=firebase.firestore();DB={mode:'Firebase Firestore (synced)',list:async c=>(await f.collection(c).get()).docs.map(d=>({id:d.id,...d.data()})),set:(c,id,o)=>f.collection(c).doc(id).set(o),del:(c,id)=>f.collection(c).doc(id).delete()}}catch(e){DB={...local,mode:'Firebase connection failed, so this is local test mode and is NOT synced'}}}
+function toast(t){const e=$('#toast');e.textContent=t;e.className='';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='hid',2600)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('Copied')}
+function img(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};i.onerror=rej;i.src=u})}
+let W={s:270,e:315},adm=[];const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60),f12=m=>{const h=Math.floor(m/60);return ((h+11)%12+1)+':'+pad(m%60)+(h<12?' AM':' PM')};
+const f12s=t=>{const[h,m,s]=t.split(':');return ((h%12)||12)+':'+m+':'+s+(h<12?' AM':' PM')};
+const status=d=>{const m=d.getHours()*60+d.getMinutes();return m<W.s?'Early':m<=W.e?'On Time':'Late'};
+const pho=(s,l)=>s?`<img src="${esc(s)}" data-act="zoom" alt="${l}">`:'<div class="no">No photo</div>';
+const badge=s=>`<span class="b ${s.split(' ')[0]}">${s}</span>`;
+const load=async()=>{adm=await DB.list('admins');const cf=(await DB.list('config')).find(x=>x.id=='settings');if(cf)W={s:cf.s,e:cf.e};stu=(await DB.list('students')).sort((a,b)=>a.name.localeCompare(b.name));chk=await DB.list('checkins')};
+const stopCam=()=>{stream&&stream.getTracks().forEach(t=>t.stop());stream=null};
+
+function login(){stopCam();$('#app').innerHTML=`<div class="box cd"><div class="logo">⏰</div><h1>Morning Check-In</h1><div class="mu">5:00 AM student attendance</div>
+<div class="tabs"><button data-act="lt" data-v="student" class="${L=='student'?'on':''}">Student</button><button data-act="lt" data-v="admin" class="${L=='admin'?'on':''}">Admin</button></div>
+<label>${L=='admin'?'Admin User ID':'User ID'}<input id="lu" autocomplete="username" autocapitalize="none"></label>
+<label>Password<input id="lp" type="password" autocomplete="current-password"></label>
+<button class="pr" data-act="login">Log in</button><p class="err" id="err"></p><p class="mu">${esc(DB.mode)}</p></div>`}
+const A={
+lt:e=>{L=e.dataset.v;login()},
+async login(){try{await A.login2()}catch(e){$('#err').textContent='Cannot reach the database: '+(e.code||e.message||'error')}},
+async login2(){const u=$('#lu').value.trim(),p=$('#lp').value;$('#err').textContent='';
+ if(L=='admin'){const c=(await DB.list('config')).find(x=>x.id=='admin'),h=c?c.hash:await sha(DEF_PW);const ph=await sha(p),ex=(await DB.list('admins')).find(x=>x.uid===u&&x.hash===ph);if(u===((c&&c.uid)||ADMIN_ID)&&ph===h){sess={r:'admin'}}else if(ex){sess={r:'admin',aid:ex.id}}else return $('#err').textContent='Wrong Admin ID or password.'}
+ else{await load();const s=stu.find(x=>x.userId.toLowerCase()==u.toLowerCase()&&x.password===p);if(!s)return $('#err').textContent='Wrong User ID or password.';sess={r:'student',id:s.id}}
+ store.setItem('vps_sess',JSON.stringify(sess));route()},
+logout(){stopCam();store.setItem('vps_sess','');sess=null;L='student';S.tab='dash';login()},
+tab:e=>{S.tab=e.dataset.v;admin()},zoom:e=>{$('#m').innerHTML=`<div id="modal" data-act="close"><img src="${esc(e.src)}" alt="Enlarged photo"></div>`},close:()=>$('#m').innerHTML='',
+async csv(){const rows=dashRows().filter(r=>r.c);const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const t=['Date,Time,User ID,Name,Roll,Class,Status,Method,Message',...rows.map(({s,c})=>[c.date,c.ts.slice(11,19),s.userId,s.name,s.roll,s.cls,c.status,c.photo?'Photo':'Text',c.msg||''].map(q).join(','))].join('\n');
+ try{const d=await claude.use('downloads');if(d){await d.save({filename:'attendance-'+S.date+'.csv',data:t});return}}catch(e){}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='attendance-'+S.date+'.csv';a.click()},
+async delchk(e){if(!sure(e))return;await DB.del('checkins',e.dataset.id);await load();drawDash();toast('Entry deleted')},
+gen(){const n=($('#sn').value.trim().split(/\s+/)[0]||'stu').toLowerCase().replace(/[^a-z0-9]/g,''),r=$('#sr').value.trim().replace(/\W/g,'');let u=n+r;if(!r)u+=Math.floor(Math.random()*900+100);let i=2,b=u;while(stu.some(x=>x.userId==u&&x.id!=S.edit))u=b+i++;$('#su').value=u;$('#sp').value=pw()},
+async save(){const g=i=>$(i).value.trim(),o={name:g('#sn'),roll:g('#sr'),cls:g('#sc'),userId:g('#su'),password:g('#sp')},old=stu.find(x=>x.id==S.edit);
+ if(!o.name||!o.roll||!o.cls||!o.userId||!o.password)return $('#serr').textContent='Fill in every field.';
+ if(stu.some(x=>x.userId.toLowerCase()==o.userId.toLowerCase()&&x.id!=S.edit))return $('#serr').textContent='That User ID is taken.';
+ o.photo=fp||(old&&old.photo)||'';
+ await DB.set('students',S.edit||'s'+Date.now(),o);S.edit=null;fp=null;await load();admin();toast('Student saved')},
+canc(){S.edit=null;fp=null;admin()},edit(e){S.edit=e.dataset.id;fp=null;admin();scrollTo(0,0)},
+async reset(e){const s=stu.find(x=>x.id==e.dataset.id);s.password=pw();const{id:_i,...rest}=s;await DB.set('students',s.id,rest);await load();admin();toast('New password: '+s.password)},
+copy(e){const s=stu.find(x=>x.id==e.dataset.id);copy(`Morning Check-In login\nName: ${s.name}\nUser ID: ${s.userId}\nPassword: ${s.password}`)},
+async delstu(e){if(!sure(e))return;await DB.del('students',e.dataset.id);await load();admin();toast('Student deleted')},
+async win(){const p=v=>{const[h,m]=v.split(':');return h*60+ +m},s=p($('#ws').value||'0:0'),e=p($('#we').value||'0:0'),m=$('#wm');if(!(s<e))return m.textContent='Start must be before the end time.';await DB.set('config','settings',{s,e});W={s,e};m.textContent='Saved: '+f12(s)+' – '+f12(e)},
+async acct(){if(sess.aid){const a=(await DB.list('admins')).find(x=>x.id==sess.aid);if(!a){A.logout();return null}return{uid:a.uid,hash:a.hash,save:o=>DB.set('admins',sess.aid,o)}}const c=(await DB.list('config')).find(x=>x.id=='admin');return{uid:(c&&c.uid)||ADMIN_ID,hash:c?c.hash:await sha(DEF_PW),save:o=>DB.set('config','admin',o)}},
+async taken(n){const c=(await DB.list('config')).find(x=>x.id=='admin'),ad=await DB.list('admins');return [(c&&c.uid)||ADMIN_ID,...ad.map(x=>x.uid)].some(x=>x.toLowerCase()==n.toLowerCase())},
+async aid(){const o=$('#ou').value.trim(),n=$('#nu').value.trim(),m=$('#um');m.className='err';const ac=await A.acct();if(!ac)return;if(o!==ac.uid)return m.textContent='Current User ID is wrong.';if(n.length<3||/\s/.test(n))return m.textContent='New User ID needs 3+ characters and no spaces.';if(await A.taken(n))return m.textContent='That User ID is already used by an admin.';await ac.save({hash:ac.hash,uid:n});m.className='mu';m.textContent='User ID updated. Use the new one next time you log in.';$('#ou').value='';$('#nu').value=''},
+async pwd(){const o=$('#po').value,n=$('#pn').value,c=$('#pc').value,m=$('#pm');m.className='err';const ac=await A.acct();if(!ac)return;if(await sha(o)!==ac.hash)return m.textContent='Current password is wrong.';if(n.length<6)return m.textContent='New password needs 6+ characters.';if(n!==c)return m.textContent='New passwords do not match.';await ac.save({hash:await sha(n),uid:ac.uid});m.className='mu';m.textContent='Password updated. The old one no longer works.';['#po','#pn','#pc'].forEach(i=>$(i).value='')},
+async addadm(){const u=$('#au').value.trim(),p=$('#ap').value,m=$('#am');m.className='err';if((await DB.list('admins')).length>=4)return m.textContent='Maximum of 5 admins reached.';if(u.length<3||/\s/.test(u))return m.textContent='User ID needs 3+ characters and no spaces.';if(p.length<6)return m.textContent='Password needs 6+ characters.';if(await A.taken(u))return m.textContent='That User ID is already used.';await DB.set('admins','a'+Date.now(),{uid:u,hash:await sha(p)});await load();admin();toast('Admin added')},
+async deladm(e){if(!sure(e))return;await DB.del('admins',e.dataset.id);await load();admin();toast('Admin removed')},
+async cam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});const v=$('#vid');v.srcObject=stream;await v.play();$('#live').classList.remove('hid');$('#cam').classList.add('hid')}catch(e){$('#cerr').textContent='Camera unavailable. Allow camera access in your browser and try again.'}},
+snap(){const v=$('#vid');if(!v.videoWidth)return;const w=480,h=Math.round(w*v.videoHeight/v.videoWidth),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(v,0,0,w,h);const n=new Date();
+ x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,h-28,w,28);x.fillStyle='#fff';x.font='bold 15px sans-serif';x.fillText(me.userId+'  |  '+dstr(n)+'  '+tstr(n),8,h-9);
+ shot={data:c.toDataURL('image/jpeg',.7),n};stopCam();$('#live').classList.add('hid');$('#pre').classList.remove('hid');$('#pimg').src=shot.data},
+retake(){shot=null;$('#pre').classList.add('hid');A.cam()},
+chip:e=>{$('#tm').value=e.dataset.m},
+async tsub(){const t=$('#tm').value.trim().slice(0,60);if(!t)return $('#terr').textContent='Type a message or tap one above.';const n=new Date(),d=dstr(n),id=me.id+'_'+d;if((await DB.list('checkins')).some(x=>x.id==id))return toast('Already checked in today');await DB.set('checkins',id,{sid:me.id,userId:me.userId,name:me.name,roll:me.roll,cls:me.cls,date:d,ts:d+'T'+tstr(n),photo:'',method:'text',msg:t,status:status(n)});toast('Present at '+f12s(tstr(n)));student(true)},
+async submit(){const n=shot.n,d=dstr(n),id=me.id+'_'+d;if((await DB.list('checkins')).some(x=>x.id==id))return toast('Already checked in today');
+ await DB.set('checkins',id,{sid:me.id,userId:me.userId,name:me.name,roll:me.roll,cls:me.cls,date:d,ts:d+'T'+tstr(n),photo:shot.data,method:'photo',status:status(n)});toast('Submitted at '+f12s(tstr(n)));shot=null;student(true)}};
+const pw=()=>String(Math.floor(Math.random()*900000+100000));
+function sure(e){if(e.dataset.c)return true;e.dataset.c=1;const t=e.textContent;e.textContent='Tap to confirm';setTimeout(()=>{delete e.dataset.c;e.textContent=t},3000);return false}
+
+function dashRows(){const q=S.q.toLowerCase();return stu.filter(s=>!q||[s.name,s.roll,s.userId].some(v=>String(v).toLowerCase().includes(q))).map(s=>({s,c:chk.find(c=>c.sid==s.id&&c.date==S.date)}))}
+function drawDash(){const c=chk.filter(x=>x.date==S.date),n=k=>c.filter(x=>x.status==k).length;
+ $('#cards').innerHTML=[['Registered',stu.length,'👥'],['Checked In',c.length,'✅'],['On Time',n('On Time'),'🌅'],['Late',n('Late'),'⏳'],['Absent',Math.max(0,stu.length-c.length),'🚫']].map(([a,b,ic],i)=>`<div class="cd k${i+1}"><i>${ic}</i><b>${b}</b><span class="mu">${a}</span></div>`).join('');
+ $('#list').innerHTML=dashRows().map(({s,c})=>`<div class="cd row"><div class="ph">${pho(s.photo,'Reference')}Reference</div>
+ <div class="ph">${c?(c.photo?`<img src="${esc(c.photo)}" data-act="zoom" alt="Live">Live`:`<div class="no" style="padding:6px;font-size:.8rem;color:var(--tx)">${esc(c.msg)}</div>Text message`):'<div class="no">No photo</div>Live'}</div>
+ <div class="info"><b>${esc(s.name)}</b><span class="mu">Roll ${esc(s.roll)} · ${esc(s.cls)} · ${esc(s.userId)}</span>
+ ${c?`<span class="mu">${c.date} ${f12s(c.ts.slice(11,19))} · ${c.photo?'Photo':'Text'}</span>${badge(c.status)}<div class="acts"><button class="dg" data-act="delchk" data-id="${esc(c.id)}">Delete</button></div>`:badge('Absent')}</div></div>`).join('')||'<p class="mu">No students yet. Add some in the Students tab.</p>'}
+function admin(){stopCam();const t=S.tab,ed=stu.find(x=>x.id==S.edit)||{};
+ const nav=`<div class="top"><h1>⏰ Admin Panel</h1><div class="acts nav"><button data-act="tab" data-v="dash" class="${t=='dash'?'on':''}">Dashboard</button><button data-act="tab" data-v="stu" class="${t=='stu'?'on':''}">Students</button><button data-act="tab" data-v="set" class="${t=='set'?'on':''}">Settings</button><button data-act="logout">Log out</button></div></div>`;
+ let h='';
+ if(t=='dash')h=`<div id="cards" class="cards"></div><div class="bar"><input id="sq" placeholder="Search name, roll or User ID" value="${esc(S.q)}"><input id="sd" type="date" value="${S.date}" style="max-width:170px"><button data-act="csv">Export CSV</button></div><div id="list"></div>`;
+ if(t=='stu')h=`<div class="cd"><h2>${S.edit?'Edit student':'Register student'}</h2><div class="g2"><label>Name<input id="sn" value="${esc(ed.name)}"></label><label>Roll number<input id="sr" value="${esc(ed.roll)}"></label><label>Class / Section<input id="sc" value="${esc(ed.cls)}"></label><label>Reference photo (optional)<input id="sf" type="file" accept="image/*"></label><label>User ID<input id="su" value="${esc(ed.userId)}" autocapitalize="none"></label><label>Password<input id="sp" value="${esc(ed.password)}"></label></div>
+ <div class="acts" style="margin-top:12px"><button data-act="gen">Generate ID &amp; password</button><button class="pr" data-act="save">Save student</button>${S.edit?'<button data-act="canc">Cancel</button>':''}</div><p class="err" id="serr"></p></div>
+ ${stu.map(s=>`<div class="cd row"><div class="ph">${pho(s.photo,'Reference')}</div><div class="info"><b>${esc(s.name)}</b><span class="mu">Roll ${esc(s.roll)} · ${esc(s.cls)}</span><span>User ID: <b>${esc(s.userId)}</b></span><span>Password: <b>${esc(s.password)}</b></span>
+ <div class="acts"><button data-act="copy" data-id="${esc(s.id)}">Copy Credentials</button><button data-act="edit" data-id="${esc(s.id)}">Edit</button><button data-act="reset" data-id="${esc(s.id)}">Reset password</button><button class="dg" data-act="delstu" data-id="${esc(s.id)}">Delete</button></div></div></div>`).join('')}`;
+ if(t=='set')h=`<div class="cd" style="max-width:420px"><h2>Wake-up time window</h2><p class="mu">Check-ins inside this window are On Time. Before it is Early, after it is Late.</p><div class="g2"><label>From<input id="ws" type="time" value="${hm(W.s)}"></label><label>Until<input id="we" type="time" value="${hm(W.e)}"></label></div><button class="pr full" data-act="win">Save time window</button><p class="mu" id="wm"></p></div><div class="cd" style="max-width:420px"><h2>Admins (${adm.length+1} of 5)</h2><p class="mu">Add up to 4 more admins. Each logs in with their own User ID and password.</p>${adm.map(a=>`<div class="acts" style="justify-content:space-between;align-items:center;margin:6px 0"><b>${esc(a.uid)}</b><button class="dg" data-act="deladm" data-id="${esc(a.id)}">Remove</button></div>`).join('')}${adm.length<4?`<label>New admin User ID<input id="au" autocapitalize="none"></label><label>Password<input id="ap" type="password"></label><button class="pr full" data-act="addadm">Add admin</button>`:'<p class="mu">Maximum reached.</p>'}<p class="err" id="am"></p></div><div class="cd" style="max-width:420px"><h2>Change Admin User ID</h2><label>Current User ID<input id="ou" autocapitalize="none"></label><label>New User ID<input id="nu" autocapitalize="none"></label><button class="pr full" data-act="aid">Update User ID</button><p class="err" id="um"></p></div><div class="cd" style="max-width:420px"><h2>Change Admin Password</h2><label>Current password<input id="po" type="password"></label><label>New password<input id="pn" type="password"></label><label>Confirm new password<input id="pc" type="password"></label><button class="pr full" data-act="pwd">Update password</button><p class="err" id="pm"></p></div>`;
+ $('#app').innerHTML=nav+h+`<p class="mu">${esc(DB.mode)}</p>`;if(t=='dash')drawDash()}
+async function student(done){await load();me=stu.find(x=>x.id==sess.id);if(!me){return A.logout()}chk=await DB.list('checkins');const td=T(),c=chk.find(x=>x.id==me.id+'_'+td);
+ $('#app').innerHTML=`<div class="top"><h1>☀️ Good morning</h1><button data-act="logout">Log out</button></div><div class="cd row"><div class="ph">${pho(me.photo,'Reference')}</div><div class="info"><b>${esc(me.name)}</b><span class="mu">Roll ${esc(me.roll)} · ${esc(me.cls)} · ${esc(me.userId)}</span><span class="mu">On time window: ${f12(W.s)} – ${f12(W.e)}</span></div></div>
+ ${c?`<div class="cd"><h2>${done?'Present ✔ Attendance submitted':'Present ✔ Already checked in today'}</h2>${c.photo?`<img class="pv" src="${esc(c.photo)}" alt="Your photo">`:`<p style="font-size:1.1rem">“${esc(c.msg)}”</p>`}<p style="font-size:1.3rem;margin:6px 0">Submitted at <b>${f12s(c.ts.slice(11,19))}</b> <span class="mu">${c.date}</span></p>${badge(c.status)}</div>`:
+ `<div class="cd"><h2>Take your live photo</h2><p class="mu">Camera only. Date, time and your User ID are stamped on the photo.</p><button class="pr full" id="cam" data-act="cam">Open camera</button><p class="err" id="cerr"></p>
+ <div id="live" class="hid"><video id="vid" playsinline muted></video><button class="pr full" data-act="snap">Capture photo</button></div>
+ <div id="pre" class="hid"><img id="pimg" class="pv" alt="Captured"><div class="acts"><button data-act="retake">Retake</button><button class="pr" data-act="submit">Submit check-in</button></div></div></div><div class="cd"><h2>Or send a message</h2><p class="mu">No photo? Tap a message or type your own, then submit.</p><div class="acts">${['Good Morning','Present','I am present','Here'].map(m=>`<button data-act="chip" data-m="${m}">${m}</button>`).join('')}</div><label>Your message<input id="tm" maxlength="60" placeholder="Good Morning"></label><button class="pr full" data-act="tsub">Submit Attendance</button><p class="err" id="terr"></p></div>`}`}
+function route(){if(!sess)return login();sess.r=='admin'?load().then(admin):student()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&A[t.dataset.act])A[t.dataset.act](t)});
+document.addEventListener('input',e=>{if(e.target.id=='sq'){S.q=e.target.value;drawDash()}if(e.target.id=='sd'){S.date=e.target.value||T();drawDash()}});
+document.addEventListener('change',async e=>{if(e.target.id=='sf'&&e.target.files[0]){fp=await img(e.target.files[0],360);toast('Photo ready')}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='lp')A.login()});
+(async()=>{await initDB();try{sess=JSON.parse(store.getItem('vps_sess')||'null')}catch(e){}route()})();
+</script></body></html>
