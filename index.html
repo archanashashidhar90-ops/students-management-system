@@ -43,7 +43,7 @@ video,.pv{width:100%;max-width:420px;border-radius:16px;background:#000;display:
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:480px){.g2{grid-template-columns:1fr}}
 </style></head><body><div class="wrap" id="app"></div><div id="m"></div><div id="toast" class="hid"></div>
 <script>
-const FIREBASE_CONFIG=null; /* paste your Firebase web config object here when self-hosting to sync across devices */
+const FIREBASE_CONFIG={apiKey:"AIzaSyBzP0Z_uBdlWCGrJYUxq5vspz38z0SWjS8",authDomain:"vps-morning-checkin.firebaseapp.com",projectId:"vps-morning-checkin",storageBucket:"vps-morning-checkin.firebasestorage.app",messagingSenderId:"366462037303",appId:"1:366462037303:web:27749e9dc22cd307513eb2"}; /* paste your Firebase web config object here when self-hosting to sync across devices */
 const ADMIN_ID='VPS.2026/2027',DEF_PW='1234567890';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),tstr=d=>pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()),T=()=>dstr(new Date());
@@ -52,7 +52,7 @@ let DB,mem={},L='student',S={tab:'dash',edit:null,date:T(),q:''},stu=[],chk=[],m
 const store=(()=>{try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return localStorage}catch(e){return{getItem:k=>mem[k]??null,setItem:(k,v)=>{mem[k]=v}}}})();
 const rd=c=>JSON.parse(store.getItem('vps_'+c)||'{}');
 const local={mode:'Local test mode: data stays in this browser only',list:async c=>Object.entries(rd(c)).map(([id,o])=>({id,...o})),set:async(c,id,o)=>{const m=rd(c);m[id]=o;store.setItem('vps_'+c,JSON.stringify(m))},del:async(c,id)=>{const m=rd(c);delete m[id];store.setItem('vps_'+c,JSON.stringify(m))}};
-const ld=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
+const ld=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;setTimeout(j,10000);document.head.appendChild(s)});
 async function initDB(){DB=local;if(!FIREBASE_CONFIG)return;try{const b='https://cdn.jsdelivr.net/npm/firebase@10.12.2/';await ld(b+'firebase-app-compat.js');await ld(b+'firebase-firestore-compat.js');firebase.initializeApp(FIREBASE_CONFIG);const f=firebase.firestore();DB={mode:'Firebase Firestore (synced)',list:async c=>(await f.collection(c).get()).docs.map(d=>({id:d.id,...d.data()})),set:(c,id,o)=>f.collection(c).doc(id).set(o),del:(c,id)=>f.collection(c).doc(id).delete()}}catch(e){DB={...local,mode:'Firebase connection failed, so this is local test mode and is NOT synced'}}}
 function toast(t){const e=$('#toast');e.textContent=t;e.className='';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='hid',2600)}
 async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('Copied')}
